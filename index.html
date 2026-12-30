@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://ntfy.sh; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>栖信速递</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f5f5f0">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script defer src="inbox.js"></script><script defer src="app.js"></script>
+</head>
+<body><main>
+<header><img src="mark.svg" alt="" width="40" height="40"><strong>栖信速递</strong><small>NESTNOTE</small></header>
+<section class="hero">
+<h1 id="headline">在锁屏上接收来信</h1>
+<p id="status" role="status">正在检查浏览器…</p>
+</section>
+<section id="install" hidden>
+<h2>添加到 iPhone</h2>
+<ol>
+<li id="copyStep" hidden>复制配对码，供首次打开时备用。<button id="copy">复制配对码</button><textarea id="backup" readonly hidden aria-label="配对码"></textarea></li>
+<li>在 Safari 点「分享」，选择「添加到主屏幕」，开启「作为网页 App 打开」，点「添加」。</li>
+<li>从主屏幕打开「栖信速递」。如提示缺少配对码，粘贴刚才复制的内容。</li>
+<li>点「开启通知并配对」，允许通知。</li>
+</ol>
+</section>
+<section id="pair" hidden>
+<div id="manual" hidden><label for="code">粘贴配对码或完整配对链接</label>
+<textarea id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="来自你电脑上的配对页"></textarea></div>
+<button id="allow" disabled>开启通知并配对</button>
+<p id="privacy">仅使用自己电脑生成的配对码。配对信息加密后经 ntfy.sh 中转。</p>
+</section>
+<section id="letter" hidden><time id="stamp"></time><h2 id="title"></h2><p id="body"></p><a id="open">在栖信中查看</a></section>
+<section id="history" hidden><h2>最近来信</h2><div id="list"></div></section>
+<footer>仅在本机保留最近 50 封网页来信。通知预览由 iPhone 设置控制。诊断测试通知仅返回匿名显示状态。请勿分享配对码或链接。</footer>
+</main></body></html>
+
