@@ -1,15 +1,19 @@
 'use strict';
 importScripts('./inbox.js');
 const prefix='nestnote-'+new URL(self.registration.scope).pathname+'-';
-const cacheName=prefix+'v1';
+const cacheName=prefix+'v2';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(cacheName);
-  await cache.addAll(['./','./index.html','./app.js','./inbox.js','./style.css','./mark.svg','./icon-180.png','./manifest.webmanifest']);
+  await cache.addAll(['./','./index.html','./app.js','./inbox.js','./qrcode.js','./style.css','./mark.svg','./icon-180.png','./manifest.webmanifest']);
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  const upgrading=(await caches.keys()).includes(prefix+'v1');
   for(const name of await caches.keys())if(name.startsWith(prefix)&&name!==cacheName)await caches.delete(name);
   await self.clients.claim();
+  if(upgrading)setTimeout(async()=>{
+    for(const w of await clients.matchAll({type:'window'}))if(w.url.startsWith(self.registration.scope))w.navigate(w.url).catch(()=>{});
+  },600);
 })()));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;

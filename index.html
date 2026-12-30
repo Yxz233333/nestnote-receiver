@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://ntfy.sh; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>栖信速递</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f5f5f0">
@@ -12,10 +12,10 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
-<script defer src="inbox.js"></script><script defer src="app.js"></script>
+<script defer src="qrcode.js"></script><script defer src="inbox.js"></script><script defer src="app.js"></script>
 </head>
 <body><main>
-<header><img src="mark.svg" alt="" width="40" height="40"><strong>栖信速递</strong><small>NESTNOTE</small></header>
+<header><img src="mark.svg" alt="" width="40" height="40"><strong>栖信速递</strong><small>NESTNOTE · 2</small></header>
 <section class="hero">
 <h1 id="headline">在锁屏上接收来信</h1>
 <p id="status" role="status">正在检查浏览器…</p>
@@ -33,7 +33,10 @@
 <div id="manual" hidden><label for="code">粘贴配对码或完整配对链接</label>
 <textarea id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="来自你电脑上的配对页"></textarea></div>
 <button id="allow" disabled>开启通知并配对</button>
-<p id="privacy">仅使用自己电脑生成的配对码。配对信息加密后经 ntfy.sh 中转。</p>
+<p id="privacy">已切换至离线配对。生成的图片只供你自己的电脑读取。</p>
+<div id="returnCard" hidden><h2>保存配对图</h2><p>长按下方二维码，选「存储到照片」。保存后保持手机解锁，告诉电脑已保存。</p>
+<img id="returnQR" alt="加密配对二维码"><button id="shareQR">分享配对图</button>
+<p>配对成功后可以删除图片。无需发送到聊天或社交平台。</p></div>
 </section>
 <section id="letter" hidden><time id="stamp"></time><h2 id="title"></h2><p id="body"></p><a id="open">在栖信中查看</a></section>
 <section id="history" hidden><h2>最近来信</h2><div id="list"></div></section>
